@@ -1,6 +1,6 @@
 """
 name: <Human-Readable Name>
-category: <sorting | searching | graphs | ...>
+category: <sorting | searching | graphs | dynamic-programming | ...>
 time: O(?)
 space: O(?)
 difficulty: <beginner | intermediate | advanced>
@@ -25,7 +25,7 @@ def run(arr):
     Add any other keys your algorithm needs (e.g. "indices", "range",
     "node") -- the CLI renderer and tests read whichever keys you yield.
 
-    End the generator with a final {"step": "done", "array": ...} so
+    End the generator with a final {"step": "done", ...} so
     callers can easily grab the final state.
     """
     arr = list(arr)

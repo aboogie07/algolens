@@ -8,10 +8,23 @@ the CLI, the test suite, and the catalog generator all read from.
 import importlib
 
 ALGORITHMS = {
+    # Sorting
     "bubble_sort": "algolens.algorithms.sorting.bubble_sort",
+    "insertion_sort": "algolens.algorithms.sorting.insertion_sort",
     "merge_sort": "algolens.algorithms.sorting.merge_sort",
+    "quicksort": "algolens.algorithms.sorting.quicksort",
+    "heap_sort": "algolens.algorithms.sorting.heap_sort",
+    # Searching
     "binary_search": "algolens.algorithms.searching.binary_search",
+    # Graphs
     "bfs": "algolens.algorithms.graphs.bfs",
+    "dfs": "algolens.algorithms.graphs.dfs",
+    "dijkstra": "algolens.algorithms.graphs.dijkstra",
+    "a_star": "algolens.algorithms.graphs.a_star",
+    # Dynamic Programming
+    "knapsack": "algolens.algorithms.dp.knapsack",
+    "lcs": "algolens.algorithms.dp.lcs",
+    "edit_distance": "algolens.algorithms.dp.edit_distance",
 }
 
 

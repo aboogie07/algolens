@@ -15,47 +15,45 @@ def run(arr):
     """Yield a trace of merge sort's execution.
 
     Each yielded dict has:
-      step: "split" | "compare" | "place" | "done"
-      range: the [start, end) slice being worked on (absent for "done")
-      array: a snapshot of the full working array at this point
+      step: "split" | "merge" | "done"
+      range: the [low, high] segment being processed
+      array: a snapshot of the full array at this point
     """
     arr = list(arr)
-    yield from _sort(arr, 0, len(arr))
-    yield {"step": "done", "array": arr[:]}
 
+    def _merge_sort(low, high):
+        if high - low <= 1:
+            return
+        mid = (low + high) // 2
+        yield {"step": "split", "range": [low, high], "mid": mid, "array": arr[:]}
+        yield from _merge_sort(low, mid)
+        yield from _merge_sort(mid, high)
 
-def _sort(arr, start, end):
-    if end - start <= 1:
-        return
-    mid = (start + end) // 2
-    yield {"step": "split", "range": [start, end], "array": arr[:]}
-    yield from _sort(arr, start, mid)
-    yield from _sort(arr, mid, end)
-    yield from _merge(arr, start, mid, end)
-
-
-def _merge(arr, start, mid, end):
-    left = arr[start:mid]
-    right = arr[mid:end]
-    i = j = 0
-    k = start
-    while i < len(left) and j < len(right):
-        yield {"step": "compare", "range": [start, end], "array": arr[:]}
-        if left[i] <= right[j]:
+        # Merge
+        left = arr[low:mid]
+        right = arr[mid:high]
+        i = j = 0
+        k = low
+        while i < len(left) and j < len(right):
+            if left[i] <= right[j]:
+                arr[k] = left[i]
+                i += 1
+            else:
+                arr[k] = right[j]
+                j += 1
+            k += 1
+            yield {"step": "merge", "range": [low, high], "array": arr[:]}
+        while i < len(left):
             arr[k] = left[i]
             i += 1
-        else:
+            k += 1
+            yield {"step": "merge", "range": [low, high], "array": arr[:]}
+        while j < len(right):
             arr[k] = right[j]
             j += 1
-        yield {"step": "place", "range": [start, end], "array": arr[:]}
-        k += 1
-    while i < len(left):
-        arr[k] = left[i]
-        i += 1
-        k += 1
-        yield {"step": "place", "range": [start, end], "array": arr[:]}
-    while j < len(right):
-        arr[k] = right[j]
-        j += 1
-        k += 1
-        yield {"step": "place", "range": [start, end], "array": arr[:]}
+            k += 1
+            yield {"step": "merge", "range": [low, high], "array": arr[:]}
+
+    if len(arr) > 1:
+        yield from _merge_sort(0, len(arr))
+    yield {"step": "done", "array": arr[:]}

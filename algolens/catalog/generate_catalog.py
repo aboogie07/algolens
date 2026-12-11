@@ -11,10 +11,6 @@ Each algorithm module's module-level docstring is a small YAML-ish block:
     description: >
       ...
 
-This script parses that block (no external YAML dependency needed, the
-format is intentionally simple) and renders a Markdown table plus one
-section per algorithm.
-
 Run it with: python -m algolens.catalog.generate_catalog
 """
 

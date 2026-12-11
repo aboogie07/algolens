@@ -1,10 +1,26 @@
 [project]
 name = "algolens"
-version = "0.1.0"
-description = "A step-traced algorithm library, CLI visualizer, and auto-generated catalog."
+version = "0.2.0"
+description = "Step-traced algorithm visualizer for the terminal — sorting, searching, graphs, and dynamic programming."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
+authors = [
+    { name = "aboogie07" }
+]
+keywords = ["algorithms", "visualization", "interview", "cli", "education"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+]
+
+[project.optional-dependencies]
+gif = ["Pillow>=10.0.0"]
+dev = ["pytest>=7.0"]
 
 [project.scripts]
 algolens = "algolens.cli.main:main"

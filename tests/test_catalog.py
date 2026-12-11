@@ -24,3 +24,8 @@ def test_parse_metadata_handles_multiline_description():
     meta = parse_metadata(doc)
     assert meta["name"] == "Example"
     assert "spans" in meta["description"] and "two lines" in meta["description"]
+
+
+def test_registry_has_expected_count():
+    names = list(registry.ALGORITHMS.keys())
+    assert len(names) >= 12  # we ship a solid set

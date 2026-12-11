@@ -1,149 +1,152 @@
 # AlgoLens
 
-**A step-traced algorithm library, terminal visualizer, and auto-generated
-catalog — built to be forked, extended, and read in a code review.**
+**Watch algorithms run, step by step, right in your terminal.**
 
-AlgoLens implements classic algorithms as Python generators that yield
-their own intermediate state at every meaningful step (a comparison, a
-swap, a node visit). That one idea powers three things from a single
-source of truth:
+AlgoLens turns classic algorithms into Python generators that show you every comparison, swap, visit, and table fill.  
+One implementation gives you three things:
 
-- A **CLI** that plays any algorithm's trace back in your terminal.
-- A **catalog** (`CATALOG.md`) auto-generated from each algorithm's
-  metadata docstring — no hand-maintained list to go stale.
-- A **test suite** that asserts against the trace itself, including
-  complexity-sanity checks (e.g. binary search never takes more than
-  `O(log n)` probes).
+- A live **terminal visualization**
+- An auto-generated **catalog** of time/space complexity
+- Tests that check the real execution trace
 
-## Supporting The Developers
+Great for interview prep or simply understanding how algorithms work.
 
-You can directly support us by ##buying us a coffee: https://buymeacoffee.com/imannequin
-which will earn you a thank you under my developed code. You can also follow us on YouTUbe where we
-occasionally host tutorials: https://www.youtube.com/@IMannequiNYT
+---
 
-## Why this exists
-
-Tracing algorithm execution by hand with scattered `print()` statements
-while studying for interviews is tedious and throwaway. AlgoLens makes
-the trace a first-class, reusable object: write the algorithm once, get
-a terminal visualization, a catalog entry, and a verifiable test for free.
-
-## Demo
+### Quick start (30 seconds)
 
 ```bash
-$ python -m algolens.cli.main run bubble_sort --input 5,3,8,1 --speed fast
-COMPARE     5   [3]   8   1
-SWAP        3   5   [8]   1
-COMPARE     3   5   [8][1]
-SWAP        3   5   [1]   8
-COMPARE    [3]  5    1    8
-COMPARE     3  [5]  [1]   8
-SWAP        3   1   [5]   8
-COMPARE    [3]  1    5    8
-SWAP        1   3    5    8
-DONE        1   3    5    8
-```
-
-```bash
-$ python -m algolens.cli.main run bfs --graph "A:B,C B:D C:D D:" --start A --speed instant
-VISIT      node=A      visited=[A]        queue=[]
-ENQUEUE    node=B      visited=[A]        queue=[B]
-ENQUEUE    node=C      visited=[A]        queue=[B,C]
-VISIT      node=B      visited=[A,B]      queue=[C]
-ENQUEUE    node=D      visited=[A,B]      queue=[C,D]
-VISIT      node=C      visited=[A,B,C]    queue=[D]
-VISIT      node=D      visited=[A,B,C,D]  queue=[]
-DONE                   visited=[A,B,C,D]  queue=[]
-```
-
-```bash
-$ python -m algolens.cli.main list
-Registered algorithms:
-  bubble_sort     category=sorting   time=O(n^2)
-  merge_sort      category=sorting   time=O(n log n)
-  binary_search   category=searching time=O(log n)
-  bfs             category=graphs    time=O(V + E)
-```
-
-See [CATALOG.md](CATALOG.md) for the full auto-generated catalog with
-time/space complexity, difficulty, and tags for every algorithm.
-
-## Install
-
-```bash
-git clone https://github.com/<your-username>/algolens.git
+git clone https://github.com/aboogie07/algolens.git
 cd algolens
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e .
 ```
 
-## Usage
+Now try it:
 
 ```bash
 # Sorting
-python -m algolens.cli.main run bubble_sort --input 9,1,4,2,7 --speed normal
-python -m algolens.cli.main run merge_sort  --input 9,1,4,2,7 --speed fast
+algolens run bubble_sort --input 5,3,8,1 --speed fast
+algolens run quicksort --input 9,1,4,2,7 --speed normal
 
-# Searching (array is sorted automatically before the search)
-python -m algolens.cli.main run binary_search --input 3,9,1,7,5 --target 7
+# Searching
+algolens run binary_search --input 3,9,1,7,5 --target 7
 
-# Graph traversal
-python -m algolens.cli.main run bfs --graph "A:B,C B:D C:D D:" --start A
+# Graphs
+algolens run bfs --graph "A:B,C B:D C:D D:" --start A --speed instant
+algolens run dijkstra --graph "A:B=1,C=4 B:C=1 C:" --start A
 
-# List everything that's registered
-python -m algolens.cli.main list
+# Dynamic Programming
+algolens run knapsack --weights 2,3,4 --values 3,4,5 --capacity 5
+algolens run lcs --s1 "AGGTAB" --s2 "GXTXAYB"
+algolens run edit_distance --s1 "kitten" --s2 "sitting"
+
+# List everything
+algolens list
 ```
 
-Speeds: `slow`, `normal` (default), `fast`, `instant`.
+Speeds: `slow` · `normal` · `fast` · `instant`
 
-## Project layout
+Optional GIF export (needs Pillow):
+
+```bash
+pip install algolens[gif]
+algolens run bubble_sort --input 5,3,8,1 --speed instant --export demo.gif
+```
+
+---
+
+### What just happened? (Explain like I’m 5)
+
+Imagine you have a messy pile of numbers and you want them in order.
+
+A normal program just says “here’s the sorted list.”  
+AlgoLens is different — it **shows you every single thing the algorithm does**:
+
+- “I’m looking at these two numbers…”
+- “They are in the wrong order → swap!”
+- “Looking at the next pair…”
+
+You can slow it down or speed it up.  
+It’s like watching a slow-motion video of the algorithm’s brain.
+
+The same idea works for searching, walking through graphs, and filling in the big tables used by dynamic-programming algorithms.
+
+---
+
+### What’s included
+
+| Category              | Algorithms                                      |
+|-----------------------|-------------------------------------------------|
+| Sorting               | Bubble, Insertion, Merge, Quick, Heap           |
+| Searching             | Binary Search                                   |
+| Graphs                | BFS, DFS, Dijkstra, A*                          |
+| Dynamic Programming   | 0/1 Knapsack, LCS, Edit Distance (Levenshtein)  |
+
+Full details (complexities, tags, descriptions) → [CATALOG.md](CATALOG.md)
+
+---
+
+### Project layout
 
 ```
 algolens/
   algorithms/
-    sorting/      bubble_sort.py, merge_sort.py
-    searching/    binary_search.py
-    graphs/       bfs.py
-  cli/            main.py (argument parsing), render.py (terminal output)
-  catalog/        generate_catalog.py -> writes CATALOG.md
-  registry.py     single place every algorithm is wired in
-templates/new_algorithm/   copy-paste starting point for new algorithms
-tests/                     one test file per algorithm + catalog tests
-.github/workflows/ci.yml   runs tests and checks CATALOG.md isn't stale
+    sorting/      bubble_sort, insertion_sort, merge_sort, quicksort, heap_sort
+    searching/    binary_search
+    graphs/       bfs, dfs, dijkstra, a_star
+    dp/           knapsack, lcs, edit_distance
+  cli/            terminal player + optional GIF export
+  catalog/        builds CATALOG.md automatically
+  registry.py     single place every algorithm is registered
+templates/        copy-paste starter for new algorithms
+tests/            one test file per algorithm + catalog checks
+docs/             GitHub Pages demo scaffold
 ```
 
-## Contributing
+---
 
-Adding a new algorithm is a five-minute, copy-the-template task — see
-[CONTRIBUTING.md](CONTRIBUTING.md) for the exact steps. Good first
-contributions: a new sorting algorithm (insertion sort, quicksort), DFS
-to pair with BFS, or a CLI rendering improvement.
+### Contributing
 
-## Regenerating the catalog
+Adding a new algorithm is a short copy-the-template task.  
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+### Regenerating the catalog
 
 ```bash
 python -m algolens.catalog.generate_catalog
 ```
 
-This reads every registered algorithm's module docstring and rewrites
-`CATALOG.md`. CI fails a PR if the committed `CATALOG.md` is stale
-relative to the code, so always regenerate before committing.
+CI fails if the committed `CATALOG.md` is stale.
 
-## Running tests
+---
+
+### Running tests
 
 ```bash
 pip install pytest
 pytest -v
 ```
 
-## Roadmap ideas
+---
 
-- [ ] DFS, Dijkstra's algorithm, A*
-- [ ] Quicksort, insertion sort, heap sort
-- [ ] `--export gif` for sharing traces outside the terminal
-- [ ] A hosted GitHub Pages demo rendering traces as animated SVGs
-- [ ] Dynamic programming category (knapsack, LCS, edit distance)
+### Roadmap status
 
-## License
+- [x] DFS, Dijkstra, A*
+- [x] Quicksort, insertion sort, heap sort
+- [x] `--export gif` (optional Pillow dependency)
+- [x] GitHub Pages demo scaffold (`docs/`)
+- [x] Dynamic programming category (knapsack, LCS, edit distance)
+
+---
+
+### License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+**Support the project**  
+If AlgoLens helped you, you can [buy me a coffee](https://buymeacoffee.com/imannequin) or check the [YouTube channel](https://www.youtube.com/@IMannequiNYT).

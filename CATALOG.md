@@ -2,16 +2,61 @@
 
 # AlgoLens Catalog
 
-4 algorithms, generated from each algorithm's module docstring.
+13 algorithms, generated from each algorithm's module docstring.
 
 | Name | Category | Time | Space | Difficulty |
 |---|---|---|---|---|
+| 0/1 Knapsack | dynamic-programming | `O(nW)` | `O(nW)` | intermediate |
+| Edit Distance (Levenshtein) | dynamic-programming | `O(mn)` | `O(mn)` | intermediate |
+| Longest Common Subsequence | dynamic-programming | `O(mn)` | `O(mn)` | intermediate |
+| A* Search | graphs | `O((V + E) log V)` | `O(V)` | advanced |
 | Breadth-First Search | graphs | `O(V + E)` | `O(V)` | intermediate |
+| Depth-First Search | graphs | `O(V + E)` | `O(V)` | intermediate |
+| Dijkstra's Algorithm | graphs | `O((V + E) log V)` | `O(V)` | intermediate |
 | Binary Search | searching | `O(log n)` | `O(1)` | beginner |
 | Bubble Sort | sorting | `O(n^2)` | `O(1)` | beginner |
+| Heap Sort | sorting | `O(n log n)` | `O(1)` | intermediate |
+| Insertion Sort | sorting | `O(n^2)` | `O(1)` | beginner |
 | Merge Sort | sorting | `O(n log n)` | `O(n)` | intermediate |
+| Quicksort | sorting | `O(n log n) average, O(n^2) worst` | `O(log n)` | intermediate |
 
 ---
+
+### 0/1 Knapsack
+
+- **Category:** dynamic-programming
+- **Time:** `O(nW)`
+- **Space:** `O(nW)`
+- **Tags:** dp, combinatorial-optimization
+
+Given items with weights and values and a knapsack capacity W, decide which items to take to maximize total value without exceeding capacity. Uses classic bottom-up dynamic programming.
+
+### Edit Distance (Levenshtein)
+
+- **Category:** dynamic-programming
+- **Time:** `O(mn)`
+- **Space:** `O(mn)`
+- **Tags:** dp, strings, distance
+
+Computes the minimum number of single-character edits (insertions, deletions, or substitutions) required to change one string into another.
+
+### Longest Common Subsequence
+
+- **Category:** dynamic-programming
+- **Time:** `O(mn)`
+- **Space:** `O(mn)`
+- **Tags:** dp, strings, sequence
+
+Finds the longest subsequence common to two strings (not necessarily contiguous). Builds a DP table where each cell records the LCS length of the corresponding prefixes.
+
+### A* Search
+
+- **Category:** graphs
+- **Time:** `O((V + E) log V)`
+- **Space:** `O(V)`
+- **Tags:** shortest-path, informed-search, heuristic
+
+Finds the shortest path from start to goal using a heuristic estimate of remaining cost. Combines Dijkstra's algorithm with best-first search.
 
 ### Breadth-First Search
 
@@ -21,6 +66,24 @@
 - **Tags:** graph-traversal, shortest-path-unweighted, queue
 
 Explores a graph level by level from a start node using a FIFO queue, visiting all neighbors of a node before moving further out.
+
+### Depth-First Search
+
+- **Category:** graphs
+- **Time:** `O(V + E)`
+- **Space:** `O(V)`
+- **Tags:** graph-traversal, stack, recursion
+
+Explores a graph by going as deep as possible along each branch before backtracking, using a stack (or recursion).
+
+### Dijkstra's Algorithm
+
+- **Category:** graphs
+- **Time:** `O((V + E) log V)`
+- **Space:** `O(V)`
+- **Tags:** shortest-path, weighted, priority-queue
+
+Finds the shortest path from a start node to all other nodes in a weighted graph with non-negative edge weights, using a priority queue.
 
 ### Binary Search
 
@@ -40,6 +103,24 @@ Repeatedly halves a sorted array's search range by comparing the target to the m
 
 Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. Passes repeat until no swaps occur.
 
+### Heap Sort
+
+- **Category:** sorting
+- **Time:** `O(n log n)`
+- **Space:** `O(1)`
+- **Tags:** comparison-sort, in-place, heap
+
+Builds a max-heap from the array, then repeatedly extracts the maximum element and places it at the end of the unsorted region.
+
+### Insertion Sort
+
+- **Category:** sorting
+- **Time:** `O(n^2)`
+- **Space:** `O(1)`
+- **Tags:** comparison-sort, in-place, stable
+
+Builds a sorted prefix one element at a time by inserting each new element into its correct position among the already-sorted elements to its left.
+
 ### Merge Sort
 
 - **Category:** sorting
@@ -48,4 +129,13 @@ Repeatedly steps through the list, compares adjacent elements, and swaps them if
 - **Tags:** comparison-sort, divide-and-conquer, stable
 
 Recursively splits the array into halves, sorts each half, then merges the two sorted halves back together.
+
+### Quicksort
+
+- **Category:** sorting
+- **Time:** `O(n log n) average, O(n^2) worst`
+- **Space:** `O(log n)`
+- **Tags:** comparison-sort, divide-and-conquer, in-place
+
+Picks a pivot, partitions the array so elements smaller than the pivot come before it and larger ones after, then recursively sorts the two sides.
 
