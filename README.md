@@ -27,6 +27,7 @@ COMPARE    [3]  1    5    8
 SWAP        1   3    5    8
 DONE        1   3    5    8
 Bash
+
 $ python -m algolens.cli.main run bfs --graph "A:B,C B:D C:D D:" --start A --speed instant
 VISIT      node=A      visited=[A]        queue=[]
 ENQUEUE    node=B      visited=[A]        queue=[B]
@@ -37,15 +38,18 @@ VISIT      node=C      visited=[A,B,C]    queue=[D]
 VISIT      node=D      visited=[A,B,C,D]  queue=[]
 DONE                   visited=[A,B,C,D]  queue=[]
 Bash
+
 $ python -m algolens.cli.main list
 Registered algorithms:
   bubble_sort     category=sorting   time=O(n^2)
   merge_sort      category=sorting   time=O(n log n)
   binary_search   category=searching time=O(log n)
   bfs             category=graphs    time=O(V + E)
+
 See CATALOG.md [blocked] for the full auto-generated catalog (time/space complexity, difficulty, tags).
 
-Install
+
+# Install
 Bash
 git clone https://github.com/<your-username>/algolens.git
 cd algolens
@@ -53,17 +57,21 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e .
 Usage
 Bash
+
 # Sorting
 python -m algolens.cli.main run bubble_sort --input 9,1,4,2,7 --speed normal
 python -m algolens.cli.main run merge_sort  --input 9,1,4,2,7 --speed fast
 
 # Searching (input is sorted automatically)
+
 python -m algolens.cli.main run binary_search --input 3,9,1,7,5 --target 7
 
 # Graph traversal
+
 python -m algolens.cli.main run bfs --graph "A:B,C B:D C:D D:" --start A
 
 # List registered algorithms
+
 python -m algolens.cli.main list
 Speeds: slow · normal (default) · fast · instant
 
