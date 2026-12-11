@@ -17,6 +17,8 @@ source of truth:
 
 ## Why this exists
 
+You mean apart from acting as a 'demo' project for a resume responsible for
+delegating and administrating Bloomberg terminals? There are additional purposes.
 Tracing algorithm execution by hand with scattered `print()` statements
 while studying for interviews is tedious and throwaway. AlgoLens makes
 the trace a first-class, reusable object: write the algorithm once, get
