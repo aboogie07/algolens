@@ -22,6 +22,10 @@ while studying for interviews is tedious and throwaway. AlgoLens makes
 the trace a first-class, reusable object: write the algorithm once, get
 a terminal visualization, a catalog entry, and a verifiable test for free.
 
+## Buy me a coffee this winter → https://buymeacoffee.com/imannequin
+
+## Find us on YouTube → https://www.youtube.com/@IMannequiNYT
+
 ## Demo
 
 ```bash
