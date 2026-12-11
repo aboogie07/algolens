@@ -15,7 +15,7 @@ source of truth:
   complexity-sanity checks (e.g. binary search never takes more than
   `O(log n)` probes).
 
-## Supporting YOU
+## Supporting The Developers
 
 You can directly support us by ##buying us a coffee: https://buymeacoffee.com/imannequin
 which will earn you a thank you under my developed code. You can also follow us on YouTUbe where we
